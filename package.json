@@ -1,0 +1,22 @@
+{
+  "name": "dev-quotes",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "setup": "node -e \"require('node:fs').appendFileSync('prisma/visitors.db','')\" && prisma generate && prisma db push --skip-generate"
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@prisma/client": "^6.19.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "prisma": "^6.19.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "private": true
+}

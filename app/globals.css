@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk Variable", sans-serif;
+  --color-ink: #191c20;
+  --color-tangerine: #ff693b;
+}
+
+body {
+  @apply bg-[#faf8ef] text-ink font-sans;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid #3763ce;
+  outline-offset: 5px;
+}
