@@ -1,10 +1,13 @@
 # Dev Quotes
 
-A responsive Next.js page with a hand-drawn SVG terminal, random developer jokes and a persistent visitor counter. Styled with Tailwind CSS.
+One Chuck Norris joke at a time, from the [dev category](https://api.chucknorris.io/jokes/random?category=dev). Click **New quote** to get another one without reloading the page.
 
-## Run locally
+<a href="docs/desktop.png"><img src="docs/desktop.png" width="74%" alt="Desktop view with a retro terminal next to the quote"></a>
+<a href="docs/mobile.png"><img src="docs/mobile.png" width="21%" alt="Phone view with the quote below the terminal"></a>
 
-Use Node.js 24 LTS and npm. No API key or database server is required.
+## Run it locally
+
+Use Node.js 24 and npm. From the project folder, run
 
 ```sh
 npm ci
@@ -12,17 +15,18 @@ npm run setup
 npm run dev
 ```
 
-Open http://localhost:3000. Setup creates the SQLite file if needed, generates Prisma Client and syncs the schema. For production, run `npm run build` and then `npm start` after setup. Use a single server with writable, persistent storage for `prisma/visitors.db`.
+Open [localhost:3000](http://localhost:3000). Setup generates the Prisma client and creates the SQLite database. You don't need an API key or a separate database server.
 
-## How it works
+For a production build, run `npm run build` followed by `npm start` after setup. The server needs write access to `prisma/visitors.db` on persistent storage.
 
-- `app/api/quote/route.js` requests [a random dev joke](https://api.chucknorris.io/jokes/random?category=dev) without caching. If the service fails or repeats the current joke, the client shows a different saved dev joke and labels it. The next click retries the API.
-- `app/Visitors.jsx` sends a POST on mount so prefetches and builds do not record visits. Prisma increments one SQLite counter atomically. A first-party HTTP-only cookie marks a browser for one year. Clearing cookies or opening a new browser profile counts again. This is an approximate count, and simultaneous first visits in multiple tabs can count twice.
-- The client keeps the previous quote visible while loading and announces changes through a live region.
+## What counts as a visitor?
 
-## Quick checks
+Open the page, refresh it, then try a private window. Only the private window should add another visitor.
 
-1. Open the page and click New quote. The text should change while the visitor count stays the same.
-2. Reload, then open a private window. Only the private window should increase the count.
-3. Block `/api/quote` in browser developer tools. Check that a saved quote appears and the button still works.
-4. At phone width, check that the illustration sits above the quote and the footer stays within the viewport.
+The [visitor endpoint](app/api/visitors/route.js) uses Prisma to increment a single counter and sets a one-year cookie. The count is approximate. Clearing cookies or switching browsers counts as another visit. Two tabs opened at the same time on a first visit can also count twice.
+
+## What happens if the API is down?
+
+The [Next.js route](app/api/quote/route.js) gives the API four seconds to respond. If the request fails or returns the same joke twice, [Quote.jsx](app/Quote.jsx) picks a different saved joke and labels it. The next click tries the API again.
+
+The [page layout](app/page.jsx) uses Tailwind to move the illustration above the quote on small screens.
