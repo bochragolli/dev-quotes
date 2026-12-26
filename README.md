@@ -25,8 +25,14 @@ Open the page, refresh it, then try a private window. Only the private window sh
 
 The [visitor endpoint](app/api/visitors/route.js) uses Prisma to increment a single counter and sets a one-year cookie. The count is approximate. Clearing cookies or switching browsers counts as another visit. Two tabs opened at the same time on a first visit can also count twice.
 
-## What happens if the API is down?
+## How quotes load
 
-The [Next.js route](app/api/quote/route.js) gives the API four seconds to respond. If the request fails or returns the same joke twice, [Quote.jsx](app/Quote.jsx) picks a different saved joke and labels it. The next click tries the API again.
+Next.js builds the page as static HTML. The browser requests the first quote after the page opens, so the layout can appear immediately. You may see “Loading quote…” while the API responds.
 
-The [page layout](app/page.jsx) uses Tailwind to move the illustration above the quote on small screens.
+If **New quote** draws the same joke, [Quote.jsx](app/Quote.jsx) asks once more. The second result stays on screen even if it repeats. This keeps a random draw from turning into an endless loop.
+
+The [server route](app/api/quote/route.js) waits up to four seconds for the API. If a request fails, times out or returns unusable data, the page labels a saved quote and tries the API again on the next click.
+
+## Database setup
+
+This demo has one table. `prisma db push` creates it directly from the schema. For a shared production database, use Prisma Migrate so the team can review schema changes in Git and apply them in order.

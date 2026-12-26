@@ -1,4 +1,4 @@
-// Each button press needs a fresh result, even when the URL is identical.
+// Fetches one uncached developer joke from the Chuck Norris API.
 export async function GET() {
   try {
     const response = await fetch(

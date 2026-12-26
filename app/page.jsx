@@ -1,3 +1,4 @@
+// Arranges the header, illustration, quote and footer.
 import { ArrowUpRight } from "lucide-react";
 import Quote from "./Quote";
 import Visitors from "./Visitors";

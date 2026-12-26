@@ -1,14 +1,27 @@
+// Loads the opening quote and handles the New quote button.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import { Shuffle } from "lucide-react";
 
-// Keep a few dev jokes handy if the API repeats itself or goes offline.
 const fallbackQuotes = [
   "Chuck Norris doesn't need a debugger, he just stares down the bug until the code confesses.",
   "Don't worry about tests, Chuck Norris's test cases cover your code too.",
   "A diff between your code and Chuck Norris's is infinite.",
 ];
+
+async function fetchQuote() {
+  const response = await fetch("/api/quote", {
+    signal: AbortSignal.timeout(6000),
+  });
+  if (!response.ok) throw new Error("Quote unavailable");
+
+  const { value } = await response.json();
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error("Empty quote");
+  }
+  return value.trim();
+}
 
 export default function Quote() {
   const [quote, setQuote] = useState("");
@@ -19,19 +32,13 @@ export default function Quote() {
   async function refresh(previous) {
     setLoading(true);
     try {
-      const response = await fetch("/api/quote", {
-        signal: AbortSignal.timeout(6000),
-      });
-      if (!response.ok) throw new Error("Quote unavailable");
-
-      const { value } = await response.json();
-      if (typeof value !== "string" || !value.trim() || value === previous) {
-        throw new Error("No new quote");
-      }
-
+      // A random draw can repeat. Try once more, then accept the result.
+      const first = await fetchQuote();
+      const value = first === previous ? await fetchQuote() : first;
       setQuote(value);
       setSaved(false);
     } catch {
+      // Only use saved quotes when the request fails or returns unusable data.
       const choices = fallbackQuotes.filter((item) => item !== previous);
       setQuote(choices[Math.floor(Math.random() * choices.length)]);
       setSaved(true);

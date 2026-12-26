@@ -1,3 +1,4 @@
+// Stores the visitor total in a single SQLite row.
 generator client {
   provider = "prisma-client-js"
 }

@@ -1,3 +1,4 @@
+// Registers the visit and displays the total in the footer.
 "use client";
 
 import { Users } from "lucide-react";

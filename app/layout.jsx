@@ -1,3 +1,4 @@
+// Sets the document language, metadata and site-wide styles.
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 
